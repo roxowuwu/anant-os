@@ -461,7 +461,7 @@
           <div class="rounded-xl overflow-hidden border-2 border-[#24101B] bg-pink-100 shadow-sm">
             <div class="aspect-square bg-pink-50">
               <img src="${escapeHtml(photo1.src)}" alt="${escapeHtml(photo1.caption)}"
-                   onerror="this.parentElement.innerHTML='<div class=\\'h-full flex items-center justify-center font-mono-y2k text-[10px] text-[#8A4B68] p-2 text-center\\'>Add ${escapeHtml(photo1.src)}</div>'"
+                   onerror="this.replaceWith(Object.assign(document.createElement('div'), {className:'h-full flex items-center justify-center font-mono-y2k text-[10px] text-[#8A4B68] p-2 text-center', textContent:'Missing photo'}))"
                    class="w-full h-full object-cover" />
             </div>
             <div class="bg-[#FFE6F0] px-2 py-1 font-mono-y2k text-[9px] font-bold text-[#24101B] truncate border-t border-[#24101B]">
@@ -472,7 +472,7 @@
           <div class="rounded-xl overflow-hidden border-2 border-[#24101B] bg-pink-100 shadow-sm">
             <div class="aspect-square bg-pink-50">
               <img src="${escapeHtml(photo2.src)}" alt="${escapeHtml(photo2.caption)}"
-                   onerror="this.parentElement.innerHTML='<div class=\\'h-full flex items-center justify-center font-mono-y2k text-[10px] text-[#8A4B68] p-2 text-center\\'>Add ${escapeHtml(photo2.src)}</div>'"
+                   onerror="this.replaceWith(Object.assign(document.createElement('div'), {className:'h-full flex items-center justify-center font-mono-y2k text-[10px] text-[#8A4B68] p-2 text-center', textContent:'Missing photo'}))"
                    class="w-full h-full object-cover" />
             </div>
             <div class="bg-[#FFE6F0] px-2 py-1 font-mono-y2k text-[9px] font-bold text-[#24101B] truncate border-t border-[#24101B]">
@@ -703,14 +703,18 @@
       let attachmentUrl = null;
 
       try {
-        if (file && db && CONFIG.supabase.bucket) {
+        if (file) {
+          if (!db) {
+            throw new Error("Supabase anonKey is still a placeholder in CONFIG.supabase.");
+          }
           const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
           const path = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
           const { error: upErr } = await db.storage.from(CONFIG.supabase.bucket).upload(path, file);
-          if (!upErr) {
-            const { data: pub } = db.storage.from(CONFIG.supabase.bucket).getPublicUrl(path);
-            attachmentUrl = pub?.publicUrl || null;
+          if (upErr) {
+            throw new Error("Image upload failed: " + upErr.message);
           }
+          const { data: pub } = db.storage.from(CONFIG.supabase.bucket).getPublicUrl(path);
+          attachmentUrl = pub?.publicUrl || null;
         }
 
         if (db) {

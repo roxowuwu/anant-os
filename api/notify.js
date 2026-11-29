@@ -43,6 +43,23 @@ export default async function handler(req, res) {
       attachmentUrl ? `<b>Attachment:</b> <a href="${escapeHtml(attachmentUrl)}">View Photo</a>` : ''
     ].filter(Boolean).join('\n');
 
+    if (attachmentUrl) {
+      const photoRes = await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          photo: attachmentUrl,
+          caption: message.slice(0, 1024),
+          parse_mode: 'HTML'
+        })
+      });
+
+      if (photoRes.ok) {
+        return res.status(200).json({ ok: true });
+      }
+    }
+
     const tgRes = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
