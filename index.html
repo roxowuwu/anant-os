@@ -203,12 +203,12 @@
     const CONFIG = {
       osName: "ANANT.OS v2.6",
       candidateName: "Anant Chauhan",
-      nowPlaying: "KANSAS — CARRY ON WAYWARD SON  //  GREEN DAY — BOULEVARD OF BROKEN DREAMS",
+      nowPlaying: "LAST CHRISTMAS",
 
       // 1. WELCOME SCREEN
       welcome: {
         badge: "SYSTEM BOOT // IG BIO TERMINAL ♡",
-        headline: "Friends, Dates, Or Good Chaos?",
+        headline: "Instagram dm got dry😞",
         body: "Instagram DMs get dry fast. This mini terminal is for people who want to be friends, go on a date, or just vibe with Anant. Takes under a minute—answer quick, check your sync rate, and drop your CV.",
         cta: "BOOT ANANT INFO →"
       },
@@ -216,24 +216,25 @@
       // 2. YOUR INFO + BOTH PHOTOS + GREEN/RED FLAGS
       profile: {
         stats: [
-          { label: "HEIGHT", value: "173 cm" },
-          { label: "BUILD", value: "B.Tech + Gym + Linux" },
-          { label: "FUEL", value: "6-Egg Omelets" },
-          { label: "STATUS", value: "Open to Both" }
+          { label: "HEIGHT", value: "174cm(almost 6ft)" },
+          { label: "LOCATION", value: "Indirapuram" },
+          { label: "NATURE", value: "introvert(pervert)" },
+          { label: "STATUS", value: "Single" }
         ],
         photos: [
-          { src: "./photos/me1.jpg", caption: "FIT_01.JPG // CASUAL" },
-          { src: "./photos/me2.jpeg", caption: "FIT_02.JPEG // GYM & GRIND" }
+          { src: "./photos/me1.jpg", caption: "first good pic😋" },
+          { src: "./photos/me2.jpeg", caption: "last good pic😞" }
         ],
         greenFlags: [
-          "Will build you a custom script or app if you have a cool idea",
+          "Emotionally intelligent",
           "Actually listens, remembers small details, and keeps it real",
           "Solid music taste, clean layering, and good late-night energy"
         ],
         redFlags: [
-          "Might randomly talk anime power-scaling or system design at 2 AM",
+          "Might randomly talk anime power-scaling at 2 AM",
           "Will silently judge bad UI/UX or sloppy spacing",
-          "Treats hitting protein goals like a production deploy"
+          "Treats hitting protein goals like a production deploy",
+          "no other red flags found😝"
         ]
       },
 
@@ -244,33 +245,33 @@
         { id: "Both", icon: "⚡", label: "BOTH / OPEN", desc: "Start as friends or vibes and let it unfold naturally." }
       ],
 
-      // 4. RAPID FIRE QUESTIONS (Each option has a `sync` score 0–100)
+      // 4. RAPID FIRE QUESTIONS (Target answers: Q1 = opt 1, Q2 = opt 1, Q3 = opt 1)
       rapidFire: [
         {
           id: "hangout",
           question: "Ideal first hangout?",
           options: [
-            { label: "Street food + late-night drive", sync: 95 },
-            { label: "Quiet cafe + deep talks", sync: 88 },
-            { label: "Gym session / arcade / random plan", sync: 85 }
+            { label: "sham mei geddi + chai", target: true },
+            { label: "cafe + talks", target: false },
+            { label: "playstation", target: false }
           ]
         },
         {
           id: "night_mode",
           question: "What are you doing at 1:30 AM?",
           options: [
-            { label: "Up overthinking or vibing to music", sync: 94 },
-            { label: "Watching shows / scrolling memes", sync: 84 },
-            { label: "Fast asleep like a normal person", sync: 70 }
+            { label: "Up overthinking or vibing to music", target: true },
+            { label: "Watching shows / scrolling memes", target: false },
+            { label: "Fast asleep like a normal person", target: false }
           ]
         },
         {
           id: "banter",
           question: "How do you handle playful teasing?",
           options: [
-            { label: "Match energy & roast right back", sync: 96 },
-            { label: "Laugh along, keep it light", sync: 85 },
-            { label: "Prefer straight & earnest vibes", sync: 76 }
+            { label: "Match energy & roast right back", target: true },
+            { label: "Laugh along, keep it light", target: false },
+            { label: "Prefer straight & earnest vibes", target: false }
           ]
         }
       ],
@@ -362,7 +363,7 @@
       syncMusicUI(false);
     }
 
-    // Start music silently/automatically on the visitor's very first tap anywhere
+    // Start music automatically on the visitor's very first tap anywhere
     document.addEventListener("pointerdown", (e) => {
       if (firstTapTriggered) return;
       firstTapTriggered = true;
@@ -394,21 +395,22 @@
     updateClock();
     setInterval(updateClock, 15000);
 
+    // Silent scoring: 3 right = 100%, 2 right (1 wrong) = 95%, 1 right (2 wrong) = 90%, 0 right (3 wrong) = 85%
     function calculateSyncRate() {
-      const scores = CONFIG.rapidFire.map(q => {
-        const picked = state.answers[q.id];
-        const found = q.options.find(o => o.label === picked);
-        return found ? found.sync : 80;
+      let wrongCount = 0;
+      CONFIG.rapidFire.forEach(q => {
+        const expectedOpt = q.options.find(o => o.target) || q.options[0];
+        if (state.answers[q.id] !== expectedOpt.label) {
+          wrongCount += 1;
+        }
       });
-      const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
-      const bonus = state.songOrPrompt.trim().length > 2 ? 3 : 0;
-      return Math.min(99, avg + bonus);
+      return 100 - (wrongCount * 5);
     }
 
     function getSyncVerdict(rate) {
-      if (rate >= 90) return "HIGH SYNC // PRIORITY QUEUE UNLOCKED";
-      if (rate >= 80) return "STRONG SIGNAL // SOLID VIBE MATCH";
-      return "EXPERIMENTAL LINK // WORTH A TEST RUN";
+      if (rate >= 95) return "HIGH SYNC // PRIORITY QUEUE UNLOCKED";
+      if (rate >= 90) return "STRONG SIGNAL // SOLID VIBE MATCH";
+      return "VIBE CHECK COMPLETE // WORTH A TEST RUN";
     }
 
     function render() {
@@ -453,8 +455,8 @@
 
     function renderProfile() {
       const p = CONFIG.profile;
-      const photo1 = p.photos[0] || { src: "./photos/me1.jpg", caption: "FIT_01.JPG" };
-      const photo2 = p.photos[1] || { src: "./photos/me2.jpeg", caption: "FIT_02.JPEG" };
+      const photo1 = p.photos[0] || { src: "./photos/me1.jpg", caption: "first good pic😋" };
+      const photo2 = p.photos[1] || { src: "./photos/me2.jpeg", caption: "last good pic😞" };
 
       stepContainer.innerHTML = `
         <div class="grid grid-cols-2 gap-2.5 mb-3">
@@ -465,7 +467,7 @@
                    class="w-full h-full object-cover" />
             </div>
             <div class="bg-[#FFE6F0] px-2 py-1 font-mono-y2k text-[9px] font-bold text-[#24101B] truncate border-t border-[#24101B]">
-              ♡ ${escapeHtml(photo1.caption)}
+              ${escapeHtml(photo1.caption)}
             </div>
           </div>
 
@@ -476,7 +478,7 @@
                    class="w-full h-full object-cover" />
             </div>
             <div class="bg-[#FFE6F0] px-2 py-1 font-mono-y2k text-[9px] font-bold text-[#24101B] truncate border-t border-[#24101B]">
-              ✦ ${escapeHtml(photo2.caption)}
+              ${escapeHtml(photo2.caption)}
             </div>
           </div>
         </div>
