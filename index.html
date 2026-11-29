@@ -9,21 +9,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-outer: #11151C;
-      --shell-silver: linear-gradient(145deg, #F3F5F8 0%, #D5DBE3 55%, #BCC4D0 100%);
-      --lcd-bg: #F8FAFC;
-      --ink: #12161F;
-      --accent: #0057FF;
-      --accent-soft: #E5EEFF;
-      --lime: #B8FF2C;
+      --bg-outer: #1A0F16;
+      --shell-pink: linear-gradient(145deg, #FFE6F0 0%, #FFC2DC 55%, #F49AC2 100%);
+      --lcd-bg: #FFF7FA;
+      --ink: #24101B;
+      --accent: #FF2E7E;
+      --accent-dark: #C9185B;
+      --accent-soft: #FFE1EE;
+      --blush-lime: #FF85B3;
     }
 
     body {
       font-family: 'Space Grotesk', sans-serif;
       background-color: var(--bg-outer);
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(0, 87, 255, 0.16), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(184, 255, 44, 0.10), transparent 45%);
+        radial-gradient(circle at 18% 15%, rgba(255, 105, 165, 0.25), transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(255, 182, 213, 0.18), transparent 45%);
       color: var(--ink);
       min-height: 100vh;
     }
@@ -32,50 +33,91 @@
     .font-mono-y2k { font-family: 'Space Mono', monospace; }
 
     .y2k-shell {
-      background: var(--shell-silver);
+      background: var(--shell-pink);
       border: 2px solid #FFFFFF;
       box-shadow:
-        0 0 0 2px #0B0D12,
+        0 0 0 2px #24101B,
         0 22px 50px rgba(0, 0, 0, 0.65),
-        inset 0 2px 3px rgba(255, 255, 255, 0.9);
+        inset 0 2px 4px rgba(255, 255, 255, 0.95);
     }
 
     .y2k-lcd {
       background: var(--lcd-bg);
-      border: 2px solid #28303F;
-      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.12);
+      border: 2px solid #5C2A42;
+      box-shadow: inset 0 2px 6px rgba(136, 19, 75, 0.12);
     }
 
     .y2k-btn {
-      background: linear-gradient(180deg, #FFFFFF 0%, #E6EBF2 100%);
-      border: 2px solid #12161F;
-      box-shadow: 0 3px 0 #12161F;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFE6F0 100%);
+      border: 2px solid #24101B;
+      box-shadow: 0 3px 0 #24101B;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
     }
     .y2k-btn:hover {
-      background: linear-gradient(180deg, #FFFFFF 0%, #DCE6FF 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFD1E6 100%);
     }
     .y2k-btn:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 #12161F;
+      box-shadow: 0 1px 0 #24101B;
     }
 
     .y2k-btn-primary {
-      background: linear-gradient(180deg, #1E6BFF 0%, #0047D6 100%);
+      background: linear-gradient(180deg, #FF4D94 0%, #E01E6B 100%);
       color: #FFFFFF;
-      border: 2px solid #0C162D;
-      box-shadow: 0 3px 0 #0C162D;
+      border: 2px solid #24101B;
+      box-shadow: 0 3px 0 #24101B;
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
     .y2k-btn-primary:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 #0C162D;
+      box-shadow: 0 1px 0 #24101B;
     }
 
     .y2k-option-active {
-      background: #E5EEFF !important;
-      border-color: #0057FF !important;
-      box-shadow: 0 3px 0 #0057FF !important;
+      background: #FFE1EE !important;
+      border-color: #FF2E7E !important;
+      box-shadow: 0 3px 0 #FF2E7E !important;
+    }
+
+    /* Spinning Y2K CD Disc */
+    .cd-disc {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 2px solid #24101B;
+      background: conic-gradient(
+        from 0deg,
+        #FF7EB6 0deg,
+        #FFF0F6 75deg,
+        #C084FC 150deg,
+        #F9A8D4 230deg,
+        #FFFFFF 300deg,
+        #FF7EB6 360deg
+      );
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinDisc 2.6s linear infinite;
+      box-shadow: 0 0 10px rgba(255, 46, 126, 0.35);
+    }
+    .cd-disc::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #FFF7FA;
+      border: 1.5px solid #24101B;
+    }
+    .cd-paused {
+      animation-play-state: paused !important;
+      opacity: 0.65;
+      box-shadow: none;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     @keyframes marquee {
@@ -91,28 +133,32 @@
 </head>
 <body class="py-4 px-3 sm:py-8 flex items-center justify-center">
 
+  <audio id="bgmAudio" src="./bgm.mp3" loop preload="auto"></audio>
+
   <div class="y2k-shell w-full max-w-md rounded-3xl p-3 sm:p-4">
 
     <!-- Top Handheld Status Bar -->
-    <div class="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono-y2k text-slate-800">
+    <div class="flex items-center justify-between px-2 pb-2.5 text-[11px] font-mono-y2k text-[#24101B]">
       <div class="flex items-center gap-1.5">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 border border-black"></span>
-        <span id="osTitleBadge" class="font-bold">ANANT.OS v2.6</span>
+        <span class="inline-block w-2 h-2 rounded-full bg-[#FF2E7E] border border-[#24101B]"></span>
+        <span id="osTitleBadge" class="font-bold">ANANT.OS v2.6 ♡</span>
       </div>
       <div class="flex items-center gap-2.5">
         <span id="liveClock">12:00 AM</span>
         <span>5G</span>
-        <span class="border border-slate-800 px-1 rounded text-[10px] font-bold bg-white/70">98%</span>
+        <span class="border border-[#24101B] px-1 rounded text-[10px] font-bold bg-white/80">98%</span>
       </div>
     </div>
 
-    <!-- Retro Music / Vibe Ticker Strip -->
-    <div class="y2k-lcd rounded-xl px-3 py-1.5 mb-3 flex items-center justify-between gap-2 overflow-hidden">
+    <!-- Romantic Y2K Music Ticker + Spinning CD Pause Button -->
+    <div class="y2k-lcd rounded-xl px-2.5 py-1.5 mb-3 flex items-center justify-between gap-2 overflow-hidden">
       <div class="overflow-hidden flex-1">
-        <div id="musicTicker" class="animate-ticker font-mono-y2k text-[11px] text-slate-700"></div>
+        <div id="musicTicker" class="animate-ticker font-mono-y2k text-[11px] text-[#5C2A42]"></div>
       </div>
-      <button type="button" id="toggleMusicBtn" class="font-pixel text-[10px] px-2 py-0.5 border border-slate-800 rounded bg-slate-100 hover:bg-slate-200 shrink-0">
-        PAUSE
+      <button type="button" id="cdToggleBtn" title="Tap CD to pause/play music"
+        class="flex items-center gap-1.5 px-2 py-0.5 rounded-lg border border-[#24101B] bg-[#FFE6F0] hover:bg-[#FFD1E6] shrink-0 transition">
+        <span id="cdDisc" class="cd-disc cd-paused"></span>
+        <span id="cdLabel" class="font-pixel text-[9px] text-[#24101B]">PLAY</span>
       </button>
     </div>
 
@@ -120,18 +166,18 @@
     <div class="y2k-lcd rounded-2xl p-4 sm:p-5 min-h-[520px] flex flex-col justify-between">
 
       <div>
-        <div class="flex items-center justify-between text-[11px] font-mono-y2k text-slate-500 mb-2">
+        <div class="flex items-center justify-between text-[11px] font-mono-y2k text-[#8A4B68] mb-2">
           <span id="stepLabel">STEP 01 / 06</span>
-          <span id="screenCode" class="font-bold text-slate-800">WELCOME.EXE</span>
+          <span id="screenCode" class="font-bold text-[#24101B]">WELCOME.EXE</span>
         </div>
-        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden border border-slate-400 mb-4">
-          <div id="progressBar" class="h-full bg-[#0057FF] transition-all duration-300" style="width: 16.6%;"></div>
+        <div class="w-full h-2 bg-[#FFE1EE] rounded-full overflow-hidden border border-[#5C2A42] mb-4">
+          <div id="progressBar" class="h-full bg-[#FF2E7E] transition-all duration-300" style="width: 16.6%;"></div>
         </div>
 
         <div id="stepContainer"></div>
       </div>
 
-      <div id="navBar" class="pt-4 mt-5 border-t border-slate-200 flex items-center justify-between gap-2">
+      <div id="navBar" class="pt-4 mt-5 border-t border-pink-200 flex items-center justify-between gap-2">
         <button type="button" id="backBtn" class="y2k-btn font-mono-y2k text-xs font-bold px-3.5 py-2 rounded-xl hidden">
           ← BACK
         </button>
@@ -142,11 +188,11 @@
       </div>
     </div>
 
-    <div class="flex items-center justify-center gap-1.5 pt-3 pb-1 opacity-45">
-      <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+    <div class="flex items-center justify-center gap-2 pt-3 pb-1 text-[#8A4B68] text-xs">
+      <span>♡</span>
+      <span>✦</span>
+      <span>♡</span>
+      <span>✦</span>
     </div>
   </div>
 
@@ -161,13 +207,13 @@
 
       // 1. WELCOME SCREEN
       welcome: {
-        badge: "SYSTEM BOOT // IG BIO TERMINAL",
+        badge: "SYSTEM BOOT // IG BIO TERMINAL ♡",
         headline: "Friends, Dates, Or Good Chaos?",
         body: "Instagram DMs get dry fast. This mini terminal is for people who want to be friends, go on a date, or just vibe with Anant. Takes under a minute—answer quick, check your sync rate, and drop your CV.",
         cta: "BOOT ANANT INFO →"
       },
 
-      // 2. YOUR INFO + PHOTOS + GREEN/RED FLAGS
+      // 2. YOUR INFO + BOTH PHOTOS + GREEN/RED FLAGS
       profile: {
         stats: [
           { label: "HEIGHT", value: "173 cm" },
@@ -177,7 +223,7 @@
         ],
         photos: [
           { src: "./photos/me1.jpg", caption: "FIT_01.JPG // CASUAL" },
-          { src: "./photos/me2.jpg", caption: "FIT_02.JPG // GYM & GRIND" }
+          { src: "./photos/me2.jpeg", caption: "FIT_02.JPEG // GYM & GRIND" }
         ],
         greenFlags: [
           "Will build you a custom script or app if you have a cool idea",
@@ -252,7 +298,6 @@
 
     const state = {
       step: 1,
-      photoIdx: 0,
       mode: null,
       answers: {},
       songOrPrompt: "",
@@ -280,22 +325,74 @@
     const nextBtn = document.getElementById("nextBtn");
     const navBar = document.getElementById("navBar");
 
+    const bgmAudio = document.getElementById("bgmAudio");
+    const cdDisc = document.getElementById("cdDisc");
+    const cdLabel = document.getElementById("cdLabel");
+    const cdToggleBtn = document.getElementById("cdToggleBtn");
+    const musicTicker = document.getElementById("musicTicker");
+
+    let userPausedMusic = false;
+    let firstTapTriggered = false;
+
+    function syncMusicUI(playing) {
+      musicTicker.style.animationPlayState = playing ? "running" : "paused";
+      if (playing) {
+        cdDisc.classList.remove("cd-paused");
+        cdLabel.textContent = "PAUSE";
+      } else {
+        cdDisc.classList.add("cd-paused");
+        cdLabel.textContent = "PLAY";
+      }
+    }
+
+    async function playBGM() {
+      try {
+        bgmAudio.volume = 0.5;
+        await bgmAudio.play();
+        userPausedMusic = false;
+        syncMusicUI(true);
+      } catch (_) {
+        syncMusicUI(false);
+      }
+    }
+
+    function pauseBGM() {
+      bgmAudio.pause();
+      userPausedMusic = true;
+      syncMusicUI(false);
+    }
+
+    // Start music silently/automatically on the visitor's very first tap anywhere
+    document.addEventListener("pointerdown", (e) => {
+      if (firstTapTriggered) return;
+      firstTapTriggered = true;
+      if (e.target.closest("#cdToggleBtn")) return;
+      if (!userPausedMusic) {
+        playBGM();
+      }
+    }, { passive: true });
+
+    // Tapping the spinning CD toggles pause/resume
+    cdToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      firstTapTriggered = true;
+      if (bgmAudio.paused) {
+        playBGM();
+      } else {
+        pauseBGM();
+      }
+    });
+
+    musicTicker.innerHTML =
+      `<span class="mr-10">♪ ${escapeHtml(CONFIG.nowPlaying)}</span><span class="mr-10">♪ ${escapeHtml(CONFIG.nowPlaying)}</span>`;
+    syncMusicUI(false);
+
     function updateClock() {
       const now = new Date();
       document.getElementById("liveClock").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
     updateClock();
     setInterval(updateClock, 15000);
-
-    let musicPlaying = true;
-    document.getElementById("musicTicker").innerHTML =
-      `<span class="mr-10">♪ ${escapeHtml(CONFIG.nowPlaying)}</span><span class="mr-10">♪ ${escapeHtml(CONFIG.nowPlaying)}</span>`;
-    document.getElementById("toggleMusicBtn").addEventListener("click", (e) => {
-      musicPlaying = !musicPlaying;
-      const ticker = document.getElementById("musicTicker");
-      ticker.style.animationPlayState = musicPlaying ? "running" : "paused";
-      e.target.textContent = musicPlaying ? "PAUSE" : "PLAY";
-    });
 
     function calculateSyncRate() {
       const scores = CONFIG.rapidFire.map(q => {
@@ -336,17 +433,17 @@
     function renderWelcome() {
       const w = CONFIG.welcome;
       stepContainer.innerHTML = `
-        <span class="inline-block font-mono-y2k text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#E5EEFF] text-[#0057FF] border border-[#0057FF]/30 mb-3">
+        <span class="inline-block font-mono-y2k text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#FFE1EE] text-[#C9185B] border border-[#FF2E7E]/40 mb-3">
           ${escapeHtml(w.badge)}
         </span>
-        <h1 class="font-pixel text-xl sm:text-2xl leading-snug text-slate-900 mb-3">
+        <h1 class="font-pixel text-xl sm:text-2xl leading-snug text-[#24101B] mb-3">
           ${escapeHtml(w.headline)}
         </h1>
-        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+        <p class="text-sm text-[#3D1C2C] leading-relaxed mb-4">
           ${escapeHtml(w.body)}
         </p>
-        <div class="rounded-xl border border-slate-300 bg-white p-3 font-mono-y2k text-[11px] text-slate-600 space-y-1">
-          <div>01. Check Anant's profile & flags</div>
+        <div class="rounded-xl border border-pink-300 bg-white p-3 font-mono-y2k text-[11px] text-[#5C2A42] space-y-1">
+          <div>01. Check Anant's profile, photos & flags ♡</div>
           <div>02. Pick Dating / Friend / Both</div>
           <div>03. Rapid fire + song check → Sync %</div>
           <div>04. Drop your @IG & CV pitch</div>
@@ -356,63 +453,64 @@
 
     function renderProfile() {
       const p = CONFIG.profile;
-      const photo = p.photos[state.photoIdx] || p.photos[0];
+      const photo1 = p.photos[0] || { src: "./photos/me1.jpg", caption: "FIT_01.JPG" };
+      const photo2 = p.photos[1] || { src: "./photos/me2.jpeg", caption: "FIT_02.JPEG" };
+
       stepContainer.innerHTML = `
-        <div class="mb-3">
-          <div class="relative rounded-xl overflow-hidden border-2 border-slate-800 bg-slate-200 aspect-[16/10]">
-            <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.caption)}"
-                 onerror="this.parentElement.innerHTML='<div class=\\'h-full flex items-center justify-center font-mono-y2k text-xs text-slate-600 p-4 text-center\\'>Add your photo at ${escapeHtml(photo.src)}</div>'"
-                 class="w-full h-full object-cover" />
-            <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2">
-              <span class="font-mono-y2k text-[10px] bg-black/80 text-white px-2 py-0.5 rounded">
-                ${escapeHtml(photo.caption)}
-              </span>
-              ${p.photos.length > 1 ? `
-                <button type="button" id="cyclePhotoBtn" class="y2k-btn font-mono-y2k text-[10px] font-bold px-2 py-0.5 rounded">
-                  NEXT PIC ↻
-                </button>` : ""}
+        <div class="grid grid-cols-2 gap-2.5 mb-3">
+          <div class="rounded-xl overflow-hidden border-2 border-[#24101B] bg-pink-100 shadow-sm">
+            <div class="aspect-square bg-pink-50">
+              <img src="${escapeHtml(photo1.src)}" alt="${escapeHtml(photo1.caption)}"
+                   onerror="this.parentElement.innerHTML='<div class=\\'h-full flex items-center justify-center font-mono-y2k text-[10px] text-[#8A4B68] p-2 text-center\\'>Add ${escapeHtml(photo1.src)}</div>'"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="bg-[#FFE6F0] px-2 py-1 font-mono-y2k text-[9px] font-bold text-[#24101B] truncate border-t border-[#24101B]">
+              ♡ ${escapeHtml(photo1.caption)}
+            </div>
+          </div>
+
+          <div class="rounded-xl overflow-hidden border-2 border-[#24101B] bg-pink-100 shadow-sm">
+            <div class="aspect-square bg-pink-50">
+              <img src="${escapeHtml(photo2.src)}" alt="${escapeHtml(photo2.caption)}"
+                   onerror="this.parentElement.innerHTML='<div class=\\'h-full flex items-center justify-center font-mono-y2k text-[10px] text-[#8A4B68] p-2 text-center\\'>Add ${escapeHtml(photo2.src)}</div>'"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="bg-[#FFE6F0] px-2 py-1 font-mono-y2k text-[9px] font-bold text-[#24101B] truncate border-t border-[#24101B]">
+              ✦ ${escapeHtml(photo2.caption)}
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2 mb-3">
           ${p.stats.map(s => `
-            <div class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5">
-              <div class="font-mono-y2k text-[9px] text-slate-400 uppercase">${escapeHtml(s.label)}</div>
-              <div class="text-xs font-bold text-slate-900">${escapeHtml(s.value)}</div>
+            <div class="rounded-lg border border-pink-300 bg-white px-2.5 py-1.5">
+              <div class="font-mono-y2k text-[9px] text-[#9D5676] uppercase">${escapeHtml(s.label)}</div>
+              <div class="text-xs font-bold text-[#24101B]">${escapeHtml(s.value)}</div>
             </div>
           `).join("")}
         </div>
 
         <div class="space-y-2 text-xs">
-          <div class="rounded-xl border border-emerald-300 bg-emerald-50/70 p-2.5">
-            <div class="font-mono-y2k text-[10px] font-bold text-emerald-800 mb-1">GREEN_FLAGS.TXT</div>
-            <ul class="space-y-1 text-slate-800">
+          <div class="rounded-xl border border-pink-300 bg-[#FFF0F6] p-2.5">
+            <div class="font-mono-y2k text-[10px] font-bold text-[#C9185B] mb-1">GREEN_FLAGS.TXT ♡</div>
+            <ul class="space-y-1 text-[#24101B]">
               ${p.greenFlags.map(g => `<li>+ ${escapeHtml(g)}</li>`).join("")}
             </ul>
           </div>
-          <div class="rounded-xl border border-rose-300 bg-rose-50/70 p-2.5">
-            <div class="font-mono-y2k text-[10px] font-bold text-rose-800 mb-1">RED_FLAGS.TXT</div>
-            <ul class="space-y-1 text-slate-800">
+          <div class="rounded-xl border border-rose-300 bg-rose-50/80 p-2.5">
+            <div class="font-mono-y2k text-[10px] font-bold text-rose-700 mb-1">RED_FLAGS.TXT</div>
+            <ul class="space-y-1 text-[#24101B]">
               ${p.redFlags.map(r => `<li>! ${escapeHtml(r)}</li>`).join("")}
             </ul>
           </div>
         </div>
       `;
-
-      const cycleBtn = document.getElementById("cyclePhotoBtn");
-      if (cycleBtn) {
-        cycleBtn.addEventListener("click", () => {
-          state.photoIdx = (state.photoIdx + 1) % p.photos.length;
-          renderProfile();
-        });
-      }
     }
 
     function renderMode() {
       stepContainer.innerHTML = `
-        <h2 class="font-pixel text-base text-slate-900 mb-1">SELECT CONNECTION MODE</h2>
-        <p class="text-xs text-slate-600 mb-4">What are you applying for today?</p>
+        <h2 class="font-pixel text-base text-[#24101B] mb-1">SELECT CONNECTION MODE</h2>
+        <p class="text-xs text-[#6B334D] mb-4">What are you applying for today?</p>
         <div class="space-y-2.5">
           ${CONFIG.modes.map(m => {
             const active = state.mode === m.id;
@@ -420,12 +518,12 @@
               <button type="button" data-mode="${escapeHtml(m.id)}"
                 class="mode-card w-full text-left y2k-btn rounded-xl p-3.5 ${active ? "y2k-option-active" : ""}">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="font-pixel text-sm text-slate-900">${escapeHtml(m.icon)} ${escapeHtml(m.label)}</span>
-                  <span class="font-mono-y2k text-[10px] px-2 py-0.5 rounded border border-slate-800 ${active ? "bg-[#0057FF] text-white" : "bg-white"}">
+                  <span class="font-pixel text-sm text-[#24101B]">${escapeHtml(m.icon)} ${escapeHtml(m.label)}</span>
+                  <span class="font-mono-y2k text-[10px] px-2 py-0.5 rounded border border-[#24101B] ${active ? "bg-[#FF2E7E] text-white" : "bg-white"}">
                     ${active ? "SELECTED" : "PICK"}
                   </span>
                 </div>
-                <p class="text-xs text-slate-600">${escapeHtml(m.desc)}</p>
+                <p class="text-xs text-[#6B334D]">${escapeHtml(m.desc)}</p>
               </button>
             `;
           }).join("")}
@@ -442,12 +540,12 @@
 
     function renderRapidFire() {
       stepContainer.innerHTML = `
-        <h2 class="font-pixel text-base text-slate-900 mb-3">RAPID FIRE + VIBE</h2>
+        <h2 class="font-pixel text-base text-[#24101B] mb-3">RAPID FIRE + VIBE</h2>
         <div class="space-y-4">
           ${CONFIG.rapidFire.map((q, idx) => `
-            <div class="rounded-xl border border-slate-300 bg-white p-3">
-              <div class="font-mono-y2k text-[10px] text-slate-400 mb-0.5">Q0${idx + 1}</div>
-              <div class="text-xs font-bold text-slate-900 mb-2">${escapeHtml(q.question)}</div>
+            <div class="rounded-xl border border-pink-300 bg-white p-3">
+              <div class="font-mono-y2k text-[10px] text-[#9D5676] mb-0.5">Q0${idx + 1}</div>
+              <div class="text-xs font-bold text-[#24101B] mb-2">${escapeHtml(q.question)}</div>
               <div class="grid grid-cols-1 gap-1.5">
                 ${q.options.map(opt => {
                   const picked = state.answers[q.id] === opt.label;
@@ -455,10 +553,10 @@
                     <button type="button" data-qid="${escapeHtml(q.id)}" data-val="${escapeHtml(opt.label)}"
                       class="rf-opt text-left text-xs px-3 py-2 rounded-lg border transition ${
                         picked
-                          ? "bg-[#E5EEFF] border-[#0057FF] font-bold text-[#0039B3]"
-                          : "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100"
+                          ? "bg-[#FFE1EE] border-[#FF2E7E] font-bold text-[#B81455]"
+                          : "bg-[#FFF9FB] border-pink-200 text-[#24101B] hover:bg-[#FFEBF3]"
                       }">
-                      ${picked ? "▶ " : "○ "}${escapeHtml(opt.label)}
+                      ${picked ? "♡ " : "○ "}${escapeHtml(opt.label)}
                     </button>
                   `;
                 }).join("")}
@@ -466,14 +564,14 @@
             </div>
           `).join("")}
 
-          <div class="rounded-xl border border-slate-300 bg-white p-3">
-            <div class="font-mono-y2k text-[10px] font-bold text-[#0057FF] mb-1">${escapeHtml(CONFIG.customPrompt.label)}</div>
-            <label for="songInput" class="block text-xs font-bold text-slate-900 mb-1.5">
+          <div class="rounded-xl border border-pink-300 bg-white p-3">
+            <div class="font-mono-y2k text-[10px] font-bold text-[#FF2E7E] mb-1">${escapeHtml(CONFIG.customPrompt.label)}</div>
+            <label for="songInput" class="block text-xs font-bold text-[#24101B] mb-1.5">
               ${escapeHtml(CONFIG.customPrompt.question)}
             </label>
             <input id="songInput" type="text" maxlength="120" value="${escapeHtml(state.songOrPrompt)}"
               placeholder="${escapeHtml(CONFIG.customPrompt.placeholder)}"
-              class="w-full text-xs border-2 border-slate-800 rounded-lg px-3 py-2 bg-slate-50 focus:bg-white focus:outline-none" />
+              class="w-full text-xs border-2 border-[#24101B] rounded-lg px-3 py-2 bg-[#FFF9FB] focus:bg-white focus:outline-none" />
           </div>
         </div>
       `;
@@ -495,19 +593,19 @@
       const rate = calculateSyncRate();
       stepContainer.innerHTML = `
         <div class="text-center py-4">
-          <div class="font-mono-y2k text-[11px] text-slate-500 mb-2">COMPATIBILITY DIAGNOSTIC</div>
-          <div class="font-pixel text-5xl text-[#0057FF] mb-2">${rate}%</div>
-          <div class="inline-block font-mono-y2k text-[11px] font-bold px-3 py-1 rounded-full bg-[#B8FF2C] border border-slate-900 text-slate-900 mb-5">
+          <div class="font-mono-y2k text-[11px] text-[#8A4B68] mb-2">COMPATIBILITY DIAGNOSTIC</div>
+          <div class="font-pixel text-5xl text-[#FF2E7E] mb-2">${rate}%</div>
+          <div class="inline-block font-mono-y2k text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFE1EE] border border-[#24101B] text-[#24101B] mb-5">
             ${escapeHtml(getSyncVerdict(rate))}
           </div>
 
-          <div class="w-full h-4 bg-slate-200 rounded-full border-2 border-slate-800 overflow-hidden mb-5">
-            <div class="h-full bg-[#0057FF]" style="width: ${rate}%;"></div>
+          <div class="w-full h-4 bg-[#FFE1EE] rounded-full border-2 border-[#24101B] overflow-hidden mb-5">
+            <div class="h-full bg-[#FF2E7E]" style="width: ${rate}%;"></div>
           </div>
 
-          <div class="text-left rounded-xl border border-slate-300 bg-white p-3 text-xs space-y-1.5 font-mono-y2k">
-            <div><span class="text-slate-400">MODE:</span> <b>${escapeHtml(state.mode || "UNSET")}</b></div>
-            <div><span class="text-slate-400">SONG/VIBE:</span> <b>${escapeHtml(state.songOrPrompt || "—")}</b></div>
+          <div class="text-left rounded-xl border border-pink-300 bg-white p-3 text-xs space-y-1.5 font-mono-y2k">
+            <div><span class="text-[#9D5676]">MODE:</span> <b>${escapeHtml(state.mode || "UNSET")}</b></div>
+            <div><span class="text-[#9D5676]">SONG/VIBE:</span> <b>${escapeHtml(state.songOrPrompt || "—")}</b></div>
           </div>
         </div>
       `;
@@ -516,8 +614,8 @@
     function renderForm() {
       const rate = calculateSyncRate();
       stepContainer.innerHTML = `
-        <h2 class="font-pixel text-base text-slate-900 mb-1">SUBMIT YOUR CV</h2>
-        <p class="text-xs text-slate-600 mb-3">
+        <h2 class="font-pixel text-base text-[#24101B] mb-1">SUBMIT YOUR CV</h2>
+        <p class="text-xs text-[#6B334D] mb-3">
           Mode: <b>${escapeHtml(state.mode)}</b> · Sync: <b>${rate}%</b>
         </p>
 
@@ -526,28 +624,28 @@
             <label class="block font-mono-y2k text-[10px] font-bold uppercase mb-1">Your Name *</label>
             <input id="nameInput" type="text" required maxlength="60" value="${escapeHtml(state.name)}"
               placeholder="e.g. Aarav / Riya"
-              class="w-full border-2 border-slate-800 rounded-lg px-3 py-2 bg-white focus:outline-none" />
+              class="w-full border-2 border-[#24101B] rounded-lg px-3 py-2 bg-white focus:outline-none" />
           </div>
 
           <div>
             <label class="block font-mono-y2k text-[10px] font-bold uppercase mb-1">Instagram @Handle *</label>
             <input id="igInput" type="text" required maxlength="40" value="${escapeHtml(state.igHandle)}"
               placeholder="@yourusername"
-              class="w-full border-2 border-slate-800 rounded-lg px-3 py-2 font-mono-y2k bg-white focus:outline-none" />
+              class="w-full border-2 border-[#24101B] rounded-lg px-3 py-2 font-mono-y2k bg-white focus:outline-none" />
           </div>
 
           <div>
             <label class="block font-mono-y2k text-[10px] font-bold uppercase mb-1">Your Pitch / Why Should I Accept? *</label>
             <textarea id="pitchInput" rows="3" required maxlength="300"
               placeholder="Write a quick pitch, hangout idea, or why we'd click..."
-              class="w-full border-2 border-slate-800 rounded-lg px-3 py-2 bg-white focus:outline-none">${escapeHtml(state.pitch)}</textarea>
+              class="w-full border-2 border-[#24101B] rounded-lg px-3 py-2 bg-white focus:outline-none">${escapeHtml(state.pitch)}</textarea>
           </div>
 
           ${CONFIG.enableAttachment ? `
             <div>
               <label class="block font-mono-y2k text-[10px] font-bold uppercase mb-1">Attach Photo / Meme (Optional)</label>
               <input id="fileInput" type="file" accept="image/*"
-                class="w-full text-[11px] font-mono-y2k border border-slate-400 rounded-lg p-1.5 bg-white" />
+                class="w-full text-[11px] font-mono-y2k border border-pink-300 rounded-lg p-1.5 bg-white" />
             </div>
           ` : ""}
 
@@ -659,19 +757,19 @@
       const cleanHandle = state.igHandle.replace(/^@+/, "").trim();
       stepContainer.innerHTML = `
         <div class="text-center py-4">
-          <span class="inline-block font-pixel text-xs px-2.5 py-1 rounded bg-[#B8FF2C] border border-slate-900 mb-3">
-            CV TRANSMITTED
+          <span class="inline-block font-pixel text-xs px-2.5 py-1 rounded bg-[#FFE1EE] border border-[#24101B] text-[#C9185B] mb-3">
+            CV TRANSMITTED ♡
           </span>
-          <h2 class="font-pixel text-xl text-slate-900 mb-2">APPLICATION LOGGED</h2>
-          <p class="text-xs text-slate-600 mb-4">
+          <h2 class="font-pixel text-xl text-[#24101B] mb-2">APPLICATION LOGGED</h2>
+          <p class="text-xs text-[#6B334D] mb-4">
             Anant has received your application. If the vibe clicks, expect a ping on IG.
           </p>
 
-          <div class="rounded-xl border-2 border-dashed border-slate-800 bg-white p-3.5 text-left font-mono-y2k text-xs space-y-1.5 mb-5">
-            <div class="flex justify-between"><span class="text-slate-400">APPLICANT</span><b>${escapeHtml(state.name)}</b></div>
-            <div class="flex justify-between"><span class="text-slate-400">HANDLE</span><b>@${escapeHtml(cleanHandle)}</b></div>
-            <div class="flex justify-between"><span class="text-slate-400">MODE</span><b>${escapeHtml(state.mode)}</b></div>
-            <div class="flex justify-between"><span class="text-slate-400">SYNC RATE</span><b>${rate}%</b></div>
+          <div class="rounded-xl border-2 border-dashed border-[#24101B] bg-white p-3.5 text-left font-mono-y2k text-xs space-y-1.5 mb-5">
+            <div class="flex justify-between"><span class="text-[#9D5676]">APPLICANT</span><b>${escapeHtml(state.name)}</b></div>
+            <div class="flex justify-between"><span class="text-[#9D5676]">HANDLE</span><b>@${escapeHtml(cleanHandle)}</b></div>
+            <div class="flex justify-between"><span class="text-[#9D5676]">MODE</span><b>${escapeHtml(state.mode)}</b></div>
+            <div class="flex justify-between"><span class="text-[#9D5676]">SYNC RATE</span><b>${rate}%</b></div>
           </div>
 
           <button type="button" id="restartBtn" class="y2k-btn font-mono-y2k text-xs font-bold px-4 py-2 rounded-xl">
