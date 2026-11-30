@@ -361,15 +361,22 @@
       syncMusicUI(false);
     }
 
-    // Start music automatically on the visitor's very first tap anywhere
-    document.addEventListener("pointerdown", (e) => {
-      if (firstTapTriggered) return;
-      firstTapTriggered = true;
-      if (e.target.closest("#cdToggleBtn")) return;
-      if (!userPausedMusic) {
-        playBGM();
+    // Instagram WebView requires click/touchend and retries until playback succeeds
+    function unlockBGM(e) {
+      if (userPausedMusic || !bgmAudio.paused) return;
+      if (e && e.target && e.target.closest("#cdToggleBtn")) return;
+      bgmAudio.volume = 0.5;
+      const p = bgmAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          syncMusicUI(true);
+          document.removeEventListener("click", unlockBGM, true);
+          document.removeEventListener("touchend", unlockBGM, true);
+        }).catch(() => {});
       }
-    }, { passive: true });
+    }
+    document.addEventListener("click", unlockBGM, true);
+    document.addEventListener("touchend", unlockBGM, true);
 
     // Tapping the spinning CD toggles pause/resume
     cdToggleBtn.addEventListener("click", (e) => {
