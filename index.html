@@ -205,11 +205,22 @@
       candidateName: "Anant Chauhan",
       nowPlaying: "LAST CHRISTMAS",
 
-      // 1. WELCOME SCREEN
+      // 1. WELCOME SCREEN (Circled box lines + photos/cat.jepg)
       welcome: {
         badge: "SYSTEM BOOT // IG BIO TERMINAL ♡",
         headline: "Instagram dms got dry😞",
         body: "Instagram DMs get dry fast. This mini terminal is for people who want to be friends, go on a date, or just vibe with Anant. Takes under a minute—answer quick, check your sync rate, and drop your CV.",
+        highlights: [
+          "01. no dry 'hey's allowed ♡",
+          "02. pick friends, dates, or both",
+          "03. rapid fire + song check → sync %",
+          "04. drop your @ig & cv pitch"
+        ],
+        image: {
+          src: "./photos/cat.jepg",
+          fallbackSrc: "./photos/cat.jpeg",
+          caption: "CAT_APPROVED.JPG ♡"
+        },
         cta: "BOOT ANANT INFO →"
       },
 
@@ -332,7 +343,6 @@
     const musicTicker = document.getElementById("musicTicker");
 
     let userPausedMusic = false;
-    let firstTapTriggered = false;
 
     function syncMusicUI(playing) {
       musicTicker.style.animationPlayState = playing ? "running" : "paused";
@@ -362,7 +372,6 @@
       syncMusicUI(false);
     }
 
-    // Instagram WebView requires click/touchend and retries until playback succeeds
     function unlockBGM(e) {
       if (userPausedMusic || !bgmAudio.paused) return;
       if (e && e.target && e.target.closest("#cdToggleBtn")) return;
@@ -379,10 +388,8 @@
     document.addEventListener("click", unlockBGM, true);
     document.addEventListener("touchend", unlockBGM, true);
 
-    // Tapping the spinning CD toggles pause/resume
     cdToggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      firstTapTriggered = true;
       if (bgmAudio.paused) {
         playBGM();
       } else {
@@ -401,7 +408,6 @@
     updateClock();
     setInterval(updateClock, 15000);
 
-    // Silent scoring: 3 right = 100%, 2 right (1 wrong) = 95%, 1 right (2 wrong) = 90%, 0 right (3 wrong) = 85%
     function calculateSyncRate() {
       let wrongCount = 0;
       CONFIG.rapidFire.forEach(q => {
@@ -427,7 +433,7 @@
 
       backBtn.classList.toggle("hidden", state.step <= 1 || state.step === 7);
       navBar.classList.toggle("hidden", state.step === 6 || state.step === 7);
-      nextBtn.textContent = state.step === 1 ? "START →" : "NEXT →";
+      nextBtn.textContent = state.step === 1 ? (CONFIG.welcome.cta || "START →") : "NEXT →";
 
       if (state.step === 1) renderWelcome();
       else if (state.step === 2) renderProfile();
@@ -438,8 +444,20 @@
       else if (state.step === 7) renderDone();
     }
 
+    function handleWelcomeImgError(imgEl) {
+      const fallback = CONFIG.welcome.image?.fallbackSrc;
+      if (fallback && imgEl.dataset.triedFallback !== "1") {
+        imgEl.dataset.triedFallback = "1";
+        imgEl.src = fallback;
+        return;
+      }
+      imgEl.parentElement.innerHTML =
+        `<div class="h-full flex items-center justify-center font-mono-y2k text-[10px] text-[#8A4B68] p-2 text-center">Add photos/cat.jepg</div>`;
+    }
+
     function renderWelcome() {
       const w = CONFIG.welcome;
+      const cat = w.image || { src: "./photos/cat.jepg", fallbackSrc: "./photos/cat.jpeg", caption: "CAT_APPROVED.JPG ♡" };
       stepContainer.innerHTML = `
         <span class="inline-block font-mono-y2k text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#FFE1EE] text-[#C9185B] border border-[#FF2E7E]/40 mb-3">
           ${escapeHtml(w.badge)}
@@ -447,14 +465,20 @@
         <h1 class="font-pixel text-xl sm:text-2xl leading-snug text-[#24101B] mb-3">
           ${escapeHtml(w.headline)}
         </h1>
-        <p class="text-sm text-[#3D1C2C] leading-relaxed mb-4">
+        <p class="text-sm text-[#3D1C2C] leading-relaxed mb-3.5">
           ${escapeHtml(w.body)}
         </p>
-        <div class="rounded-xl border border-pink-300 bg-white p-3 font-mono-y2k text-[11px] text-[#5C2A42] space-y-1">
-          <div>01. Check Anant's profile, photos & flags ♡</div>
-          <div>02. Pick Dating / Friend / Both</div>
-          <div>03. Rapid fire + song check → Sync %</div>
-          <div>04. Drop your @IG & CV pitch</div>
+
+        <!-- Circled Box + Cat Image -->
+        <div class="rounded-xl border border-pink-300 bg-white p-3 flex items-center gap-3">
+          <div class="flex-1 font-mono-y2k text-[11px] text-[#5C2A42] space-y-1 min-w-0">
+            ${(w.highlights || []).map(line => `<div class="truncate">${escapeHtml(line)}</div>`).join("")}
+          </div>
+          <div class="w-20 h-20 shrink-0 rounded-xl overflow-hidden border-2 border-[#24101B] bg-pink-100">
+            <img src="${escapeHtml(cat.src)}" alt="${escapeHtml(cat.caption || "Cat")}"
+                 onerror="handleWelcomeImgError(this)"
+                 class="w-full h-full object-cover" />
+          </div>
         </div>
       `;
     }
